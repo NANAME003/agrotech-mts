@@ -1,0 +1,41 @@
+{
+  "name": "agrotech-mts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "АгроПарк МТС — веб-приложение учёта и планирования использования сельскохозяйственной техники",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "json-server --watch db.json --port 3001",
+    "start": "concurrently -n api,web -c green,cyan \"npm run server\" \"npm run dev\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "jsdom": "^31.3.0",
+    "json-server": "^0.17.4",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

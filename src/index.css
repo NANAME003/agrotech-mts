@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Общие настройки страницы */
+@layer base {
+    html {
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    body {
+        @apply bg-stone-100 text-gray-900 antialiased;
+    }
+}
