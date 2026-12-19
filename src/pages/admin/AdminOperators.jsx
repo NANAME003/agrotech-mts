@@ -8,6 +8,7 @@ import OperatorForm from "../../components/operators/OperatorForm.jsx";
 import { Alert, Loading } from "../../components/ui/Feedback.jsx";
 import { btnPrimary } from "../../components/ui/styles.js";
 import PageHeader from "../../components/ui/PageHeader.jsx";
+import { StatusDot } from "../../components/ui/StatusBadge.jsx";
 
 // Исполнители (механизаторы, комбайнёры, водители): список и форма добавления/изменения
 function AdminOperators() {
@@ -55,9 +56,9 @@ function AdminOperators() {
                 </div>
             )}
 
-            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
                 <table className="w-full min-w-[720px] text-left text-sm">
-                    <thead className="border-b border-gray-200 bg-stone-50 text-xs uppercase tracking-wide text-gray-500">
+                    <thead className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500">
                         <tr>
                             <th className="px-4 py-3">ФИО</th>
                             <th className="px-4 py-3">Должность</th>
@@ -68,9 +69,9 @@ function AdminOperators() {
                             <th className="px-4 py-3 text-right">Действия</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-stone-100">
                         {data.operators.map((o) => (
-                            <tr key={o.id} className={`hover:bg-stone-50 ${o.active ? "" : "text-gray-400"}`}>
+                            <tr key={o.id} className={`hover:bg-stone-50 ${o.active ? "" : "text-stone-400"}`}>
                                 <td className="px-4 py-3 font-medium">{o.fullName}</td>
                                 <td className="px-4 py-3">{o.position}</td>
                                 <td className="whitespace-nowrap px-4 py-3">{o.phone}</td>
@@ -78,15 +79,15 @@ function AdminOperators() {
                                 <td className="px-4 py-3">{data.tasks.filter((t) => t.operatorId === o.id).length}</td>
                                 <td className="px-4 py-3">
                                     {!o.active ? (
-                                        <span className="rounded-full bg-gray-200 px-2.5 py-0.5 text-xs text-gray-600">не работает</span>
+                                        <StatusDot color="bg-stone-300">не работает</StatusDot>
                                     ) : busyToday.has(o.id) ? (
-                                        <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800">на задании</span>
+                                        <StatusDot color="bg-sky-600">на задании</StatusDot>
                                     ) : (
-                                        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">свободен</span>
+                                        <StatusDot color="bg-emerald-600">свободен</StatusDot>
                                     )}
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3 text-right">
-                                    <button type="button" onClick={() => setEditing(o)} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-stone-100">Изменить</button>
+                                    <button type="button" onClick={() => setEditing(o)} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100">Изменить</button>
                                     <button type="button" onClick={() => handleDelete(o)} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50">Удалить</button>
                                 </td>
                             </tr>

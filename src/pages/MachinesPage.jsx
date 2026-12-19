@@ -43,7 +43,7 @@ function MachinesPage() {
                     .join(" · ")}`}
             />
             <MachineFilters filters={filters} onChange={handleChange} onReset={() => setSearchParams({})} />
-            <p className="my-3 text-sm text-gray-500">Найдено: {visible.length}</p>
+            <p className="my-3 text-sm text-stone-500">Найдено: {visible.length}</p>
             {visible.length === 0 ? (
                 <EmptyState hint="Измените условия поиска или сбросьте фильтры" />
             ) : (

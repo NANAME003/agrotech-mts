@@ -34,7 +34,7 @@ describe("UI-компоненты", () => {
 
     test("inputClass подсвечивает поле с ошибкой", () => {
         expect(inputClass(true)).toContain("border-red-400");
-        expect(inputClass(false)).toContain("border-gray-300");
+        expect(inputClass(false)).toContain("border-stone-300");
     });
 
     test("Alert и EmptyState", () => {

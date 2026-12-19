@@ -64,7 +64,7 @@ function AdminMachines() {
                         busyIds={busyMachineIds(data.tasks, todayISO())}
                         renderActions={(m) => (
                             <div className="inline-flex gap-1">
-                                <Link to={`/admin/machines/${m.id}/edit`} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-stone-100">Изменить</Link>
+                                <Link to={`/admin/machines/${m.id}/edit`} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100">Изменить</Link>
                                 <button type="button" onClick={() => handleDelete(m)} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50">Удалить</button>
                             </div>
                         )}

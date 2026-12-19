@@ -37,8 +37,8 @@ function OperatorForm({ initial = {}, operators, onSubmit, onCancel }) {
     });
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
-            <h2 className="font-semibold text-gray-900">{initial.id ? "Изменение исполнителя" : "Новый исполнитель"}</h2>
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5">
+            <h2 className="font-medium text-stone-900">{initial.id ? "Изменение исполнителя" : "Новый исполнитель"}</h2>
             {serverError && <Alert>{serverError}</Alert>}
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="ФИО" htmlFor="op-fullName" error={errors.fullName} className="sm:col-span-2">
@@ -55,7 +55,7 @@ function OperatorForm({ initial = {}, operators, onSubmit, onCancel }) {
                 <FormField label="Категории удостоверения" htmlFor="op-category" error={errors.category}>
                     <input {...field("category")} placeholder="B, C, D, E" />
                 </FormField>
-                <label className="flex items-center gap-2 self-end pb-2 text-sm text-gray-700">
+                <label className="flex items-center gap-2 self-end pb-2 text-sm text-stone-700">
                     <input type="checkbox" name="active" checked={values.active} onChange={handleChange} className="h-4 w-4 accent-emerald-700" />
                     Работает (можно назначать задания)
                 </label>

@@ -7,9 +7,9 @@ import StatusBadge from "../ui/StatusBadge.jsx";
 function Row({ icon: Icon, label, children }) {
     return (
         <div className="flex items-start gap-3 text-sm">
-            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
-            <span className="w-28 shrink-0 text-gray-500">{label}</span>
-            <span className="text-gray-900">{children}</span>
+            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" />
+            <span className="w-28 shrink-0 text-stone-500">{label}</span>
+            <span className="text-stone-900">{children}</span>
         </div>
     );
 }
@@ -21,16 +21,16 @@ function TaskDetails({ task, lookup, onClose }) {
     const field = lookup.fields?.[task.fieldId];
 
     return (
-        <section className="rounded-2xl border border-gray-200 bg-white p-5">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5">
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{WORK_TYPES[task.workType].label}</p>
-                    <h2 className="mt-0.5 text-lg font-semibold text-gray-900">{task.title}</h2>
+                    <p className="text-xs text-stone-500">{WORK_TYPES[task.workType].label}</p>
+                    <h2 className="mt-0.5 text-lg font-medium text-stone-900">{task.title}</h2>
                 </div>
                 <div className="flex items-center gap-2">
                     <StatusBadge kind="task" status={task.status} />
                     {onClose && (
-                        <button type="button" onClick={onClose} aria-label="Закрыть" className="rounded-lg p-1 text-gray-500 hover:bg-stone-100">
+                        <button type="button" onClick={onClose} aria-label="Закрыть" className="rounded-lg p-1 text-stone-500 hover:bg-stone-100">
                             <X className="h-4 w-4" />
                         </button>
                     )}
@@ -47,7 +47,7 @@ function TaskDetails({ task, lookup, onClose }) {
                 <Row icon={User} label="Исполнитель">{operator ? `${operator.fullName}, ${operator.position.toLowerCase()}` : "—"}</Row>
                 <Row icon={MapPinned} label="Место работ">{field ? `${field.name}${field.area ? `, ${field.area} га` : ""}` : "Территория МТС"}</Row>
             </div>
-            {task.note && <p className="mt-4 rounded-lg bg-stone-50 p-3 text-sm text-gray-700">{task.note}</p>}
+            {task.note && <p className="mt-4 rounded-lg bg-stone-50 p-3 text-sm text-stone-700">{task.note}</p>}
         </section>
     );
 }

@@ -71,10 +71,10 @@ function AdminTasks() {
                         type="button"
                         onClick={() => setFilter("status", tab.value)}
                         className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm ${
-                            filters.status === tab.value ? "bg-white font-medium text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-900"
+                            filters.status === tab.value ? "bg-white font-medium text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-900"
                         }`}
                     >
-                        {tab.label} <span className="ml-1 text-xs text-gray-400">{tab.count}</span>
+                        {tab.label} <span className="ml-1 text-xs text-stone-400">{tab.count}</span>
                     </button>
                 ))}
             </div>
@@ -82,7 +82,7 @@ function AdminTasks() {
             <div className="mb-4 grid gap-3 sm:grid-cols-[2fr_1fr]">
                 <label className="relative">
                     <span className="sr-only">Поиск</span>
-                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
                     <input
                         type="search"
                         value={filters.search}

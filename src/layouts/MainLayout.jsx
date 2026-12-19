@@ -9,20 +9,20 @@ function MainLayout() {
 
     const linkClass = ({ isActive }) =>
         `flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
-            isActive ? "bg-emerald-50 font-medium text-emerald-800" : "text-gray-600 hover:bg-stone-100 hover:text-gray-900"
+            isActive ? "bg-emerald-50 font-medium text-emerald-800" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
         }`;
 
     return (
         <div className="flex min-h-screen flex-col">
-            <header className="sticky top-0 z-20 border-b border-gray-200 bg-white/95 backdrop-blur">
+            <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
                 <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
                     <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
                         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white">
                             <Tractor className="h-5 w-5" />
                         </span>
                         <span className="leading-tight">
-                            <span className="block font-semibold text-gray-900">АгроПарк МТС</span>
-                            <span className="block text-xs text-gray-500">ОАО «Машинно-технологическая станция»</span>
+                            <span className="block font-semibold text-stone-900">АгроПарк МТС</span>
+                            <span className="block text-xs text-stone-500">ОАО «Машинно-технологическая станция»</span>
                         </span>
                     </Link>
 
@@ -37,7 +37,7 @@ function MainLayout() {
 
                     <Link
                         to="/admin"
-                        className="ml-auto hidden items-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-stone-50 md:inline-flex"
+                        className="ml-auto hidden items-center gap-2 rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 md:inline-flex"
                     >
                         <Settings className="h-4 w-4" />
                         Админ-панель
@@ -45,7 +45,7 @@ function MainLayout() {
 
                     <button
                         type="button"
-                        className="ml-auto rounded-lg p-2 text-gray-700 hover:bg-stone-100 md:hidden"
+                        className="ml-auto rounded-lg p-2 text-stone-700 hover:bg-stone-100 md:hidden"
                         aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
                         aria-expanded={menuOpen}
                         onClick={() => setMenuOpen((open) => !open)}
@@ -56,7 +56,7 @@ function MainLayout() {
 
                 {/* Выпадающее меню для телефона */}
                 {menuOpen && (
-                    <nav className="space-y-1 border-t border-gray-200 px-4 py-3 md:hidden">
+                    <nav className="space-y-1 border-t border-stone-200 px-4 py-3 md:hidden">
                         {[...mainMenu, { path: "/admin", label: "Админ-панель", icon: Settings }].map((item) => (
                             <NavLink
                                 key={item.path}
@@ -77,8 +77,8 @@ function MainLayout() {
                 <Outlet />
             </main>
 
-            <footer className="border-t border-gray-200 bg-white">
-                <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-gray-500 sm:flex-row sm:justify-between">
+            <footer className="border-t border-stone-200 bg-white">
+                <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-stone-500 sm:flex-row sm:justify-between">
                     <span>© 2026 ОАО «Машинно-технологическая станция». Учёт и планирование сельхозтехники.</span>
                     <span>Производственная практика ПП.01 · группа 315</span>
                 </div>

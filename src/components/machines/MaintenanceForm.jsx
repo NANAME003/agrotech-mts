@@ -68,7 +68,7 @@ function MaintenanceForm({ machine, onSubmit }) {
                 <input {...field("description")} placeholder="Замена масла и фильтров" />
             </FormField>
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="flex items-center gap-2 text-sm text-gray-700">
+                <label className="flex items-center gap-2 text-sm text-stone-700">
                     <input type="checkbox" name="restore" checked={values.restore} onChange={handleChange} className="h-4 w-4 accent-emerald-700" />
                     После работ техника исправна
                 </label>

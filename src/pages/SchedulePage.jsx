@@ -54,7 +54,7 @@ function SchedulePage() {
                 subtitle={`${formatDate(start)} — ${formatDate(end)} · средняя загрузка ${totalLoad}%`}
             />
 
-            <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex flex-wrap items-center gap-2">
                     <button type="button" className={btnSecondary} aria-label="Предыдущий период" onClick={() => update({ start: addDays(start, -period) })}>
                         <ChevronLeft className="h-4 w-4" />
@@ -63,13 +63,13 @@ function SchedulePage() {
                     <button type="button" className={btnSecondary} aria-label="Следующий период" onClick={() => update({ start: addDays(start, period) })}>
                         <ChevronRight className="h-4 w-4" />
                     </button>
-                    <div className="ml-2 inline-flex rounded-lg border border-gray-300 p-0.5">
+                    <div className="ml-2 inline-flex rounded-lg border border-stone-300 p-0.5">
                         {PERIODS.map((p) => (
                             <button
                                 key={p}
                                 type="button"
                                 onClick={() => update({ days: p === 7 ? "" : String(p) })}
-                                className={`rounded-md px-3 py-1.5 text-sm ${period === p ? "bg-emerald-700 text-white" : "text-gray-600 hover:bg-stone-100"}`}
+                                className={`rounded-md px-3 py-1.5 text-sm ${period === p ? "bg-emerald-700 text-white" : "text-stone-600 hover:bg-stone-100"}`}
                             >
                                 {p === 7 ? "Неделя" : "2 недели"}
                             </button>

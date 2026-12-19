@@ -70,7 +70,7 @@ function TaskForm({ initial = {}, context, onSubmit, onCancel }) {
     const machines = [...context.machines].sort((a, b) => a.invNumber.localeCompare(b.invNumber));
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-2xl border border-gray-200 bg-white p-5 md:p-6">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-2xl border border-stone-200 bg-white p-5 md:p-6">
             {errorCount > 0 && <Alert>Проверьте форму: ошибок — {errorCount}</Alert>}
             {serverError && <Alert>{serverError}</Alert>}
 
@@ -131,7 +131,7 @@ function TaskForm({ initial = {}, context, onSubmit, onCancel }) {
                 </FormField>
             </div>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-stone-100 pt-4">
                 <button type="button" onClick={onCancel} className={btnSecondary}>Отмена</button>
                 <button type="submit" disabled={saving} className={btnPrimary}>
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}

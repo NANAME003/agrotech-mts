@@ -51,12 +51,12 @@ function MachineForm({ initial = {}, machines, onSubmit, onCancel }) {
     const errorCount = Object.values(errors).filter(Boolean).length;
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-2xl border border-gray-200 bg-white p-5 md:p-6">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-2xl border border-stone-200 bg-white p-5 md:p-6">
             {errorCount > 0 && <Alert>Проверьте форму: ошибок — {errorCount}</Alert>}
             {serverError && <Alert>{serverError}</Alert>}
 
             <fieldset className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <legend className="mb-3 text-sm font-semibold text-gray-900">Основные сведения</legend>
+                <legend className="mb-3 text-sm font-medium text-stone-900">Основные сведения</legend>
                 <FormField label="Инвентарный номер" htmlFor="invNumber" error={errors.invNumber} hint="Например, МТС-015">
                     <input {...field("invNumber")} placeholder="МТС-015" />
                 </FormField>
@@ -80,7 +80,7 @@ function MachineForm({ initial = {}, machines, onSubmit, onCancel }) {
             </fieldset>
 
             <fieldset className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <legend className="mb-3 text-sm font-semibold text-gray-900">Эксплуатационное состояние</legend>
+                <legend className="mb-3 text-sm font-medium text-stone-900">Эксплуатационное состояние</legend>
                 <FormField label="Состояние" htmlFor="status" error={errors.status}>
                     <select {...field("status")}>
                         {toOptions(MACHINE_STATUSES).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -100,7 +100,7 @@ function MachineForm({ initial = {}, machines, onSubmit, onCancel }) {
                 </FormField>
             </fieldset>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-stone-100 pt-4">
                 <button type="button" onClick={onCancel} className={btnSecondary}>Отмена</button>
                 <button type="submit" disabled={saving} className={btnPrimary}>
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
