@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 // Сквозные тесты ключевых сценариев. Если задана переменная SHOTS_DIR,
 // тест сохраняет снимки экрана (используются в отчёте по практике).
 const SHOTS = process.env.SHOTS_DIR;
+// SHOTS_DATE (ГГГГ-ММ-ДД) фиксирует «сегодня» в браузере, чтобы снимки совпадали с датой в отчёте
+const SHOTS_DATE = process.env.SHOTS_DATE;
 
 async function shot(page, name, options = {}) {
     if (!SHOTS) return;
@@ -15,6 +17,7 @@ test.describe.configure({ mode: "serial" });
 
 test.beforeEach(async ({ page }) => {
     page.on("dialog", (dialog) => dialog.accept()); // подтверждение удаления
+    if (SHOTS_DATE) await page.clock.setFixedTime(new Date(`${SHOTS_DATE}T10:00:00`));
 });
 
 test("главная страница показывает сводку по парку", async ({ page }) => {
